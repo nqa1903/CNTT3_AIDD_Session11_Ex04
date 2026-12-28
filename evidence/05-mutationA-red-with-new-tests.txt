@@ -1,0 +1,156 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 155.552255
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 9.105472
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 19.461051
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 17.375568
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 21.836744
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 9.477759
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 25.228556
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 6.856486
+  type: 'test'
+  ...
+# Subtest: [gap-A] hủy các buổi còn lại từ buổi giữa chuỗi: buổi đang chọn và các buổi sau chuyển Đã hủy, buổi trước giữ Đã đặt
+not ok 9 - [gap-A] hủy các buổi còn lại từ buổi giữa chuỗi: buổi đang chọn và các buổi sau chuyển Đã hủy, buổi trước giữ Đã đặt
+  ---
+  duration_ms: 169.446649
+  type: 'test'
+  location: '/home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(response.body.cancelledIds.includes(byDate['2100-01-11'].id))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:28:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: [gap-A] hủy các buổi còn lại ở buổi cuối cùng: chỉ buổi cuối đổi, các buổi trước giữ nguyên
+not ok 10 - [gap-A] hủy các buổi còn lại ở buổi cuối cùng: chỉ buổi cuối đổi, các buổi trước giữ nguyên
+  ---
+  duration_ms: 28.212284
+  type: 'test'
+  location: '/home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   9
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 9
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:48:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: [gap-A] hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ từ trước: không lỗi, buổi đó vẫn Đã hủy
+not ok 11 - [gap-A] hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ từ trước: không lỗi, buổi đó vẫn Đã hủy
+  ---
+  duration_ms: 33.861819
+  type: 'test'
+  location: '/home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'booked'
+    - 'cancelled'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'cancelled'
+  actual: 'booked'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:80:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: [gap-B] đặt các tuần còn trống chỉ lưu đúng các tuần KHÔNG trùng, không ghi đè/trùng lặp tuần đã có lịch
+ok 12 - [gap-B] đặt các tuần còn trống chỉ lưu đúng các tuần KHÔNG trùng, không ghi đè/trùng lặp tuần đã có lịch
+  ---
+  duration_ms: 24.712778
+  type: 'test'
+  ...
+# Subtest: [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới năm (28/12 -> 04/01 năm sau)
+ok 13 - [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới năm (28/12 -> 04/01 năm sau)
+  ---
+  duration_ms: 9.995645
+  type: 'test'
+  ...
+# Subtest: [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới tháng có 30 ngày
+ok 14 - [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới tháng có 30 ngày
+  ---
+  duration_ms: 7.930328
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 11
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 696.034034

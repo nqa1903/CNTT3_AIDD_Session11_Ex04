@@ -1,0 +1,150 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 166.18679
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 7.596959
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 22.876814
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 16.889279
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 22.835018
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 19.535975
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 20.835056
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 10.229212
+  type: 'test'
+  ...
+# Subtest: [gap-A] hủy các buổi còn lại từ buổi giữa chuỗi: buổi đang chọn và các buổi sau chuyển Đã hủy, buổi trước giữ Đã đặt
+ok 9 - [gap-A] hủy các buổi còn lại từ buổi giữa chuỗi: buổi đang chọn và các buổi sau chuyển Đã hủy, buổi trước giữ Đã đặt
+  ---
+  duration_ms: 192.995412
+  type: 'test'
+  ...
+# Subtest: [gap-A] hủy các buổi còn lại ở buổi cuối cùng: chỉ buổi cuối đổi, các buổi trước giữ nguyên
+ok 10 - [gap-A] hủy các buổi còn lại ở buổi cuối cùng: chỉ buổi cuối đổi, các buổi trước giữ nguyên
+  ---
+  duration_ms: 35.917912
+  type: 'test'
+  ...
+# Subtest: [gap-A] hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ từ trước: không lỗi, buổi đó vẫn Đã hủy
+ok 11 - [gap-A] hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ từ trước: không lỗi, buổi đó vẫn Đã hủy
+  ---
+  duration_ms: 26.061519
+  type: 'test'
+  ...
+# Subtest: [gap-B] đặt các tuần còn trống chỉ lưu đúng các tuần KHÔNG trùng, không ghi đè/trùng lặp tuần đã có lịch
+ok 12 - [gap-B] đặt các tuần còn trống chỉ lưu đúng các tuần KHÔNG trùng, không ghi đè/trùng lặp tuần đã có lịch
+  ---
+  duration_ms: 29.716635
+  type: 'test'
+  ...
+# Subtest: [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới năm (28/12 -> 04/01 năm sau)
+not ok 13 - [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới năm (28/12 -> 04/01 năm sau)
+  ---
+  duration_ms: 9.405739
+  type: 'test'
+  location: '/home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:112:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '2100-12-28',
+    +   '2100-12-35'
+    -   '2101-01-04'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '2100-12-28'
+    1: '2101-01-04'
+  actual:
+    0: '2100-12-28'
+    1: '2100-12-35'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:117:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới tháng có 30 ngày
+not ok 14 - [gap-C] chuỗi lặp cộng đúng 7 ngày khi qua ranh giới tháng có 30 ngày
+  ---
+  duration_ms: 13.688002
+  type: 'test'
+  location: '/home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:120:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '2100-04-27',
+    +   '2100-04-34'
+    -   '2100-05-04'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '2100-04-27'
+    1: '2100-05-04'
+  actual:
+    0: '2100-04-27'
+    1: '2100-04-34'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/claude/ex04_extracted/ex04/app/tests/weekly-booking-gaps.test.js:125:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 12
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 744.879191
